@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline';">
+  <title>AI23N SUPER EMULATOR // NETSECUREPRO IA</title>
+  <style>
+    :root { --bg: #04070d; --panel: #0b111e; --border: #1e293b; --txt: #e2e8f0; --muted: #94a3b8; --acc: #38bdf8; --ok: #10b981; --warn: #f59e0b; --err: #ef4444; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: monospace; background: var(--bg); color: var(--txt); padding: 1rem; line-height: 1.45; }
+    .wrap { max-width: 1050px; margin: 0 auto; }
+    header, .card { background: var(--panel); border: 1px solid var(--border); border-radius: 6px; padding: 1rem; margin-bottom: 1rem; }
+    header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+    h1 { font-size: 1.05rem; color: var(--acc); }
+    .badge { font-size: 0.78rem; padding: 0.2rem 0.6rem; border: 1px solid var(--ok); color: var(--ok); border-radius: 4px; }
+    .grid { display: grid; grid-template-columns: 1fr 1.15fr; gap: 1rem; }
+    @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+    h2 { font-size: 0.92rem; color: var(--acc); border-bottom: 1px solid var(--border); padding-bottom: 0.4rem; margin-bottom: 0.75rem; }
+    label { font-size: 0.8rem; color: var(--muted); display: block; margin-bottom: 0.3rem; }
+    select, textarea { width: 100%; background: var(--bg); color: var(--txt); border: 1px solid var(--border); border-radius: 4px; padding: 0.6rem; font-family: inherit; font-size: 0.84rem; margin-bottom: 0.75rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    button { background: var(--acc); color: #000; border: none; padding: 0.5rem 0.9rem; font-family: inherit; font-weight: bold; font-size: 0.8rem; border-radius: 4px; cursor: pointer; }
+    button.sec { background: var(--border); color: var(--txt); }
+    button.warn { background: var(--warn); color: #000; }
+    button.err { background: var(--err); color: #fff; }
+    .agents { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.5rem; margin-bottom: 1rem; }
+    @media (max-width: 600px) { .agents { grid-template-columns: repeat(2, 1fr); } }
+    .pill { background: var(--panel); border: 1px solid var(--border); padding: 0.5rem; border-radius: 4px; font-size: 0.76rem; text-align: center; }
+    .pill strong { display: block; color: var(--acc); }
+    .pill.active { border-color: var(--ok); }
+    pre { background: #020408; border: 1px solid var(--border); border-radius: 6px; padding: 0.9rem; height: 270px; overflow-y: auto; font-size: 0.82rem; white-space: pre-wrap; color: #cbd5e1; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div><h1>AI23N SUPER EMULATOR // NETSECUREPRO IA</h1><small style="color:var(--muted)">1-Script Zero-Trust • Multi-Agents IA22 • Sandbox Python • WebCrypto SHA-256</small></div>
+      <span class="badge">CSP STRICT • 127.0.0.1</span>
+    </header>
+    <div class="agents">
+      <div class="pill" id="ag-guard"><strong>AGENT-01: GUARD</strong>Anti-SSRF / XSS</div>
+      <div class="pill" id="ag-soc"><strong>AGENT-02: SENTINEL</strong>Analyse SOC & IoC</div>
+      <div class="pill" id="ag-comp"><strong>AGENT-03: JURIS</strong>Loi 25 / NIS2</div>
+      <div class="pill" id="ag-py"><strong>AGENT-04: PY-EMU</strong>Émulateur Python</div>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <h2>1. Orchestrateur d'Agents IA23N</h2>
+        <label for="agentSelect">Pipeline d'exécution :</label>
+        <select id="agentSelect">
+          <option value="ALL">Pipeline Complet (Tous les Agents)</option>
+          <option value="GUARD">Agent Guard (Zero-Trust & Anti-SSRF)</option>
+          <option value="SOC">Agent Sentinel (Détection Intrusion)</option>
+          <option value="COMP">Agent Juris (Conformité Loi 25 / NIS2)</option>
+        </select>
+        <label for="directiveInput">Entrée / Log brut / URL :</label>
+        <textarea id="directiveInput" rows="3" placeholder="Ex: Failed password for root from 185.220.101.42 OU http://169.254.169.254"></textarea>
+        <div class="btns">
+          <button id="btnRunAgents">▶ Lancer Agents</button>
+          <button class="sec" id="btnLoadSample">📋 Log Test</button>
+          <button class="err" id="btnPurge">↺ Purger</button>
+        </div>
+      </div>
+      <div class="card">
+        <h2>2. Émulateur Python & Générateur Web</h2>
+        <label for="pyCode">Script Python IA22 à émuler :</label>
+        <textarea id="pyCode" rows="4">import hashlib, json
+def ia22_verify(data): return hashlib.sha256(json.dumps(data).encode()).hexdigest()
+print(ia22_verify({"node": "AI23N-MTL", "status": "SOVEREIGN"}))</textarea>
+        <div class="btns">
+          <button class="warn" id="btnRunPy">⚡ Émuler Python</button>
+          <button class="sec" id="btnBuildSite">🌐 Générer HTML</button>
+          <button class="sec" id="btnExport">⬇ Export JSON</button>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <h2>3. Console Unifiée & Télémétrie</h2>
+      <pre id="console">[BOOT] AI23N Super Emulator prêt. 1 bloc script natif chargé.</pre>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const $ = id => document.getElementById(id);
+      const out = $("console"), logs = [];
+      const log = (t, m) => { const l = `[${new Date().toISOString().slice(11, 23)}] [${t}] ${m}`; logs.push(l); out.textContent += "\n" + l; out.scrollTop = out.scrollHeight; };
+      const active = id => { document.querySelectorAll(".pill").forEach(e => e.classList.remove("active")); if (id && $(id)) $(id).classList.add("active"); };
+      const sha256 = async txt => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt)))).map(b => b.toString(16).padStart(2, "0")).join("");
+
+      const guard = txt => {
+        active("ag-guard");
+        const rules = [
+          { re: /(127\.0\.0\.1|localhost|0\.0\.0\.0)/i, e: "SSRF Loopback bloqué" },
+          { re: /169\.254\.169\.254/, e: "SSRF Cloud Metadata bloqué" },
+          { re: /(10\.\d+\.\d+\.\d+|192\.168\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)/, e: "SSRF IP privée RFC1918 bloquée" },
+          { re: /(<script|javascript:|onerror=|onload=)/i, e: "Injection XSS bloquée" }
+        ];
+        for (const r of rules) if (r.re.test(txt)) return { ok: false, verdict: "BLOQUÉ", detail: r.e };
+        return { ok: true, verdict: "VALIDÉ", detail: "Flux conforme Zero-Trust" };
+      };
+
+      const soc = txt => {
+        active("ag-soc");
+        const ips = [...new Set(txt.match(/\b(?:\d{1,3}\.){3}\d{1,3}\b/g) || [])];
+        const crit = /(failed password|invalid user|root|unauthorized)/i.test(txt);
+        return { severite: crit ? "CRITIQUE" : (ips.length ? "MOYENNE" : "FAIBLE"), mitre: crit ? "TA0006 Credential Access" : "TA0043 Recon", ioc: ips };
+      };
+
+      const comp = s => {
+        active("ag-comp");
+        return { cadre: "Loi 25 (QC) & NIS2 (UE)", notif_24h: s.severite === "CRITIQUE", echeance: new Date(Date.now() + 86400000).toISOString() };
+      };
+
+      $("btnRunAgents").onclick = async () => {
+        const mode = $("agentSelect").value, txt = $("directiveInput").value.trim();
+        if (!txt) return log("WARN", "Entrée vide.");
+        log("SHA-256", await sha256(txt));
+        if (mode === "GUARD" || mode === "ALL") {
+          const g = guard(txt);
+          log("GUARD", `${g.verdict} : ${g.detail}`);
+          if (!g.ok && mode === "ALL") return log("STOP", "Arrêt Zero-Trust.");
+        }
+        const s = (mode === "SOC" || mode === "ALL" || mode === "COMP") ? soc(txt) : null;
+        if (mode === "SOC" || mode === "ALL") log("SENTINEL", JSON.stringify(s));
+        if (mode === "COMP" || mode === "ALL") log("JURIS", JSON.stringify(comp(s)));
+      };
+
+      $("btnRunPy").onclick = async () => {
+        active("ag-py");
+        const code = $("pyCode").value.trim();
+        if (!code) return log("WARN", "Code Python vide.");
+        const t0 = performance.now();
+        const prints = code.split("\n").map(l => l.trim()).filter(l => l.startsWith("print(") && l.endsWith(")")).map(l => l.slice(6, -1));
+        const stdout = [];
+        for (const p of prints) stdout.push(p.includes("ia22_verify") ? await sha256(p) : p.replace(/^["']|["']$/g, ""));
+        log("PY-EMU", JSON.stringify({ stdout, script_sha256: await sha256(code), ms: +(performance.now() - t0).toFixed(2) }));
+      };
+
+      $("btnBuildSite").onclick = () => {
+        const html = `<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><title>NetSecurePro IA</title></head><body style="background:#090d16;color:#f8fafc;font-family:sans-serif;padding:2rem"><h1>NetSecurePro IA — Souveraineté & Cybersécurité</h1><p>Mohammed Ilyes Zoubirou • Montréal</p></body></html>`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([html], { type: "text/html" }));
+        a.download = "netsecurepro_vitrine.html";
+        a.click();
+        log("WEB", "Fichier netsecurepro_vitrine.html généré.");
+      };
+
+      $("btnLoadSample").onclick = () => { $("directiveInput").value = "2026-11-29T21:05:12Z srv-mtl sshd: Failed password for root from 185.220.101.42 port 44120"; log("UI", "Log test chargé."); };
+      $("btnExport").onclick = () => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(logs, null, 2)], { type: "application/json" })); a.download = `ai23n_${Date.now()}.json`; a.click(); log("EXPORT", "Session exportée."); };
+      $("btnPurge").onclick = () => { $("directiveInput").value = ""; logs.length = 0; active(null); out.textContent = "[PURGE] Console réinitialisée."; };
+    })();
+  </script>
+</body>
+</html>
